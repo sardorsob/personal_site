@@ -6,7 +6,7 @@ const PaperView = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
 
-  const project = projectsData.projects.find(p => p.slug === slug);
+  const project = projectsData.projects.find(p => !p.hidden && p.slug === slug);
 
   if (!project || !project.pdf) {
     return (
@@ -23,11 +23,17 @@ const PaperView = () => {
   return (
     <section className="paper-view">
       <div className="paper-header">
-        <button onClick={() => navigate('/projects')} className="paper-back-btn">
-          ← Back to Projects
-        </button>
+        <div className="paper-actions">
+          <button onClick={() => navigate('/projects')} className="paper-back-btn">
+            ← Back to Projects
+          </button>
+          <a href={project.pdf} target="_blank" rel="noopener noreferrer" className="project-link">
+            Open PDF
+          </a>
+        </div>
         <h2>{project.title}</h2>
         <div className="paper-meta">
+          {project.paperStatus && <p>{project.paperStatus}</p>}
           <div className="project-tech">
             {project.tags.map((tag, i) => (
               <span key={i} className="tech-tag">{tag}</span>

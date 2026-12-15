@@ -57,7 +57,7 @@ const Projects = () => {
       </motion.div>
 
       {projectSections.map(({ id, title }) => {
-        const sectionProjects = filteredProjects.filter(project => project.section === id);
+        const sectionProjects = filteredProjects.filter(project => project.sections?.includes(id));
         if (!sectionProjects.length) return null;
 
         return (
@@ -74,7 +74,7 @@ const Projects = () => {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.35 }}
                   >
-                    <ProjectCard project={project} />
+                    <ProjectCard project={project} section={id} />
                   </motion.div>
                 ))}
               </AnimatePresence>

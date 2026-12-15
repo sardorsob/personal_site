@@ -4,7 +4,7 @@
     {
       "title": "Reading the Corn Belt",
       "summary": "Bayesian crop phenology, rotation, and soil-moisture modeling across the 13-state Corn Belt, combining satellite observations with crop histories.",
-      "section": "modeling",
+      "sections": ["modeling"],
       "year": "2026",
       "description": "Built an end-to-end geospatial pipeline analyzing 48M+ pixels across 13 U.S. Corn Belt states using USDA CDL, MODIS NDVI, and NASA SMAP L4 soil moisture. Fit Hilbert Space Gaussian Process (HSGP) models for uncertainty-aware crop phenology curves (RMSE 0.019–0.023). Classified 2.08M pixels into rotation regimes using four sequence metrics and Bayesian Dirichlet-Multinomial posteriors. Detected soil moisture anomalies during the 2019 Midwest Flood and 2022 Plains Drought via a Normal-Inverse-Gamma conjugate framework with Student-t posterior predictives. Trained a LightGBM crop-type classifier on 38 multi-source features achieving 79.2% accuracy across 4 classes, with SHAP-based interpretability and ablation analysis quantifying each data source's marginal contribution.",
       "slug": "geocrop-agricultural-resilience",
@@ -25,7 +25,7 @@
     {
       "title": "Wildfire Property Intelligence",
       "summary": "Bayesian anomaly detection for 2.4M property records across California, making inconsistent building attributes visible in an interactive dashboard.",
-      "section": "modeling",
+      "sections": ["modeling"],
       "year": "2026",
       "description": "Analyzed over 2.4 million property records across 221k H3 spatial cells and 58 California counties to investigate data quality issues in wildfire risk datasets derived from the National Structure Inventory. Developed a spatial anomaly detection framework combining Empirical Bayes shrinkage, neighbor-pooled conditional probability models, and divergence metrics (KL, L1, Jensen–Shannon) to identify inconsistencies in county-level building attribute distributions. Built an interactive geospatial dashboard to visualize divergence patterns, spatial relationships, and reporting anomalies across landcover categories.",
       "slug": "wildfire-property-intelligence",
@@ -45,7 +45,7 @@
     {
       "title": "Probabilistic Hurricane Track Forecasting",
       "summary": "Kalman-filter forecasts of hurricane motion using NOAA observations, comparing forecast errors and uncertainty as the prediction horizon grows.",
-      "section": "modeling",
+      "sections": ["modeling"],
       "year": "2025",
       "description": "Developed a probabilistic hurricane tracking system using Kalman filtering to model storm position and velocity under observational uncertainty. Leveraged NOAA IBTrACS data to estimate storm dynamics, perform short- and multi-step forecasts, and evaluate forecast error growth over time. Compared a baseline constant-noise Kalman filter against a feature-adaptive variant, analyzing error distributions, uncertainty calibration, and inherent predictability limits in hurricane motion.",
       "slug": "hurricane-track-forecasting",
@@ -57,7 +57,7 @@
     {
       "title": "Pacific Dataviz Challenge: Water & Energy",
       "summary": "Explore water access, renewable energy, and gaps in official records across 22 Pacific places through an interactive evidence atlas.",
-      "section": "maps",
+      "sections": ["maps"],
       "year": "2026",
       "description": "An interactive climate-evidence atlas comparing changes in drinking-water access and renewable-energy share across 22 Pacific places. The project also audits where official records are present or absent, allowing readers to inspect each comparison, its sources, and its limitations.",
       "link": "https://pacific-climate-gap-atlas-app.vercel.app/?view=overview",
@@ -75,17 +75,20 @@
     },
     {
       "title": "PacificVis 2027: Tsunami Timing",
-      "summary": "In development: visual analytics and storytelling about why tsunami arrival times differ across the Pacific, using historical observations and modeled travel times.",
-      "section": "maps",
+      "summary": "I compared Bayesian models of historical tsunami travel times and differences between estimated and observed arrivals.",
+      "sections": ["modeling", "maps"],
       "year": "2026",
-      "description": "An ongoing PacificVis 2027 project with separate conference-paper and visual-storytelling tracks. The shared data foundation brings together USGS earthquake metadata, NOAA travel-time contours, DART records, and coastal water-level observations. Current exploratory work uses the 2011 Tōhoku tsunami as a provisional case to examine observation coverage and modeled-versus-observed timing. The planned browser story explores why distance alone does not explain arrival time. Data validation and arrival comparisons are still in progress.",
+      "description": "In the manuscript, I tested how well the models predicted reports from events left out of fitting. Allowing the spread of reported times to vary with distance reduced the estimated between-event standard deviation from 0.352 to 0.046 log units on the same 1,064 reports.",
+      "slug": "tsunami-timing",
+      "pdf": "/projects/Tsunami_Arrival_Time_Differences.pdf",
+      "paperStatus": "Manuscript",
       "github": "https://github.com/sardorsob/PacificVis-Tsunami-Warning",
-      "tags": ["Data Visualization", "Geospatial Analysis", "Tsunami Travel Times", "Python", "Time Series", "Uncertainty"]
+      "tags": ["Bayesian Methods", "Geospatial Analysis", "Data Visualization", "Tsunami Travel Times", "Python", "Time Series", "Uncertainty"]
     },
     {
       "title": "Uncertain Transit Access",
       "summary": "Bayesian maps of San Diego transit accessibility, with posterior uncertainty and a scenario tool for comparing intervention priorities.",
-      "section": "maps",
+      "sections": ["maps"],
       "year": "2026",
       "description": "Fit a BYM2 Bayesian spatial hierarchical model (ICAR partial pooling, Student-t likelihood, PC priors) in PyMC across 726 San Diego census tracts to produce full posterior distributions of transit accessibility. Processed GTFS schedule data and computed multi-destination accessibility via r5py pedestrian routing on a 337k-node OSM network. Posterior exceedance analysis uncovered a density confound invisible to deterministic methods (Spearman ρ = +0.47, p = 8×10⁻⁴¹) and an intervention simulation showed Bayesian targeting produced 50% more threshold crossings than point-estimate prioritization. Deployed an interactive Next.js dashboard with Deck.gl choropleth, per-tract posterior KDE plots, and live scenario comparison mode.",
       "pdf": "",
@@ -103,9 +106,10 @@
       ]
     },
     {
+      "hidden": true,
       "title": "Neural Regime Shift",
       "summary": "Bayesian change-point detection in EEG recordings, presented through interactive views of neural variance and signal dynamics.",
-      "section": "modeling",
+      "sections": ["modeling"],
       "year": "2026",
       "description": "Applied Bayesian Online Change Point Detection (BOCPD) to multi-channel EEG recordings from the THINGS-EEG dataset to study nonstationarity in neural signals. Analyzed temporal variance structure, spectral bandpower, and trial-level dynamics to detect shifts in neural activity associated with cognitive and sensory processing. Built an interactive research visualization using React, TypeScript, D3, and Recharts to demonstrate run-length inference, neural variance dynamics, and change-point behavior through scroll-driven scientific storytelling.",
       "slug": "bayesian-eeg-change-point",
@@ -123,13 +127,27 @@
       ]
     },
     {
-      "title": "Mount Rainier Fluvial Seismology",
-      "summary": "Ongoing Mount Rainier research on river-generated ground vibrations, with salt-dilution gauging and seismic field experiments supporting the study of flow and sediment transport.",
-      "section": "research",
+      "title": "Fluvial Seismology",
+      "summary": "I study whether riverbank vibrations reveal changes in streamflow and sediment transport at Mount Rainier.",
+      "sections": ["research"],
       "year": "2026",
       "description": "Supports ongoing research into how turbulent river flow and moving sediment generate measurable ground vibrations at Mount Rainier. Salt-dilution gauging provides an independent path to estimating water discharge, while seismic waveforms and spectra support comparisons with hydraulic-turbulence and bedload-impact models. Work includes conductivity-data ingestion, calibration and field metadata, seismic-node fieldwork, controlled-source experiments, and reproducible Python/R analysis. The broader goal is to relate hydrologic measurements to seismic interpretations; paired model validation and accepted scientific results remain in progress.",
       "github": "https://github.com/sardorsob/Mora-Fluvial-Analysis",
       "tags": ["Fluvial Seismology", "Sediment Transport", "Salt-Dilution Gauging", "Signal Processing", "Python", "R", "Field Research"]
+    },
+    {
+      "title": "PyEnvSeis",
+      "sections": ["research"],
+      "description": "A Python library for comparing river vibration spectra with models of water turbulence and sediment transport.",
+      "github": "https://github.com/sardorsob/PyEnvSeis",
+      "tags": ["Fluvial Seismology", "Sediment Transport", "Signal Processing", "Python"]
+    },
+    {
+      "title": "SeisSlate",
+      "sections": ["research"],
+      "description": "A desktop app for reviewing seismic waveforms, adjusting arrival picks and masking noisy intervals without changing the original recordings.",
+      "github": "https://github.com/sardorsob/SeisSlate",
+      "tags": ["Seismic Waveforms", "Signal Processing"]
     },
     {
       "hidden": true,

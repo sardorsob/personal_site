@@ -1,22 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+const resumeUrl = '/Sardor_DS_Resume.pdf';
+
 const Hero = () => {
-  const [showResumeModal, setShowResumeModal] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (location.pathname === '/resume') {
-      setShowResumeModal(true);
-    }
-  }, [location.pathname]);
-
-  const closeResumeModal = () => {
-    setShowResumeModal(false);
-    if (location.pathname === '/resume') navigate('/');
-  };
+  const closeResumeModal = () => navigate('/');
 
   return (
     <section className="intro">
@@ -36,14 +27,13 @@ const Hero = () => {
         transition={{ duration: 0.55, delay: 0.15, ease: 'easeOut' }}
       >
         <p>
-          I'm a Data Science student at UCSD interested in Bayesian statistics and geospatial analysis.
-          I build probabilistic models that quantify uncertainty rather than hide it, using tools
-          like PyMC, hierarchical models, and spatial priors to answer questions that point estimates can't.
+          I'm a UC San Diego data science graduate working on fluvial seismology, Bayesian modeling,
+          and geospatial analysis. At Mount Rainier, I study whether riverbank vibrations can reveal
+          changes in streamflow and sediment transport.
         </p>
         <p>
-          On the GIS side, I work with spatial data at scale, from census-tract-level transit
-          accessibility to county-wide wildfire anomaly detection, combining tools like QGIS,
-          MapLibre-GL, and D3 to turn geographic complexity into interactive, interpretable dashboards.
+          I also build interactive maps with QGIS, MapLibre GL, and D3 to explore transit
+          accessibility by census tract and spot inconsistencies in California wildfire risk data.
         </p>
 
         <div className="intro-buttons">
@@ -77,11 +67,14 @@ const Hero = () => {
         </div>
       </motion.div>
 
-      {showResumeModal && (
+      {location.pathname === '/resume' && (
         <div className="certificate-modal" onClick={closeResumeModal}>
           <div className="certificate-content pdf-content" onClick={(e) => e.stopPropagation()}>
-            <button className="close-btn" onClick={closeResumeModal}>×</button>
-            <iframe src="/Sardor_DS_Resume.pdf" title="Resume" className="pdf-viewer" />
+            <div className="resume-actions">
+              <a href={resumeUrl} target="_blank" rel="noopener noreferrer">Open résumé PDF</a>
+              <button className="close-btn" aria-label="Close resume" onClick={closeResumeModal}>×</button>
+            </div>
+            <iframe src={resumeUrl} title="Resume" className="pdf-viewer" />
           </div>
         </div>
       )}

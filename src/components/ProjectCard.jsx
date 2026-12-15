@@ -3,9 +3,10 @@ import { motion } from 'framer-motion';
 import { FaGithub, FaFileAlt, FaExternalLinkAlt } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, section }) => {
   const navigate = useNavigate();
-  const isResearch = project.section === 'research';
+  const isResearch = section === 'research';
+  const meta = project.paperStatus || project.year;
 
   return (
     <motion.div
@@ -23,10 +24,7 @@ const ProjectCard = ({ project }) => {
         </div>
       )}
       <div className="project-content">
-        <div className="project-card-meta">
-          <span>{isResearch ? 'Research repository' : project.year}</span>
-          {isResearch && <FaGithub aria-hidden="true" />}
-        </div>
+        {!isResearch && meta && <div className="project-card-meta">{meta}</div>}
         <h4>{project.title}</h4>
         <p className="project-summary">{project.summary || project.description}</p>
         {!isResearch && (

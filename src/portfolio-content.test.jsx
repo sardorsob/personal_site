@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client';
 import Projects from './components/Projects';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Experience from './components/Experience';
+import PaperView from './components/PaperView';
 import ProjectCard from './components/ProjectCard';
 import projectsData from './data/projects.json';
+import { useParams } from 'react-router-dom';
 
 jest.mock('react-router-dom', () => ({
-  useNavigate: () => jest.fn()
+  useNavigate: () => jest.fn(),
+  useParams: jest.fn()
 }), { virtual: true });
 
 jest.mock('framer-motion', () => {
@@ -62,8 +65,9 @@ test('orders active projects and gives each one its GitHub repository', () => {
     'Pacific Dataviz Challenge: Water & Energy',
     'PacificVis 2027: Tsunami Timing',
     'Uncertain Transit Access',
-    'Neural Regime Shift',
-    'Mount Rainier Fluvial Seismology'
+    'Fluvial Seismology',
+    'PyEnvSeis',
+    'SeisSlate'
   ]);
   expect(Object.fromEntries(
     visibleProjects.map(({ title, github }) => [title, github])
@@ -74,8 +78,9 @@ test('orders active projects and gives each one its GitHub repository', () => {
     'Pacific Dataviz Challenge: Water & Energy': 'https://github.com/sardorsob/Pacific-Resource-Map',
     'PacificVis 2027: Tsunami Timing': 'https://github.com/sardorsob/PacificVis-Tsunami-Warning',
     'Uncertain Transit Access': 'https://github.com/sardorsob/Uncertain-Transit-Access',
-    'Neural Regime Shift': 'https://github.com/sardorsob/Neural-Regime-Shift',
-    'Mount Rainier Fluvial Seismology': 'https://github.com/sardorsob/Mora-Fluvial-Analysis'
+    'Fluvial Seismology': 'https://github.com/sardorsob/Mora-Fluvial-Analysis',
+    'PyEnvSeis': 'https://github.com/sardorsob/PyEnvSeis',
+    'SeisSlate': 'https://github.com/sardorsob/SeisSlate'
   });
   expect(projectsData.projects.every(
     (project) => !('screenshot' in project) && !('image' in project)
@@ -121,13 +126,15 @@ test('keeps project summaries compact with full details and real paper links ava
   expect(page.querySelector('a[href="/papers/modeling-project"]')).not.toBeNull();
 });
 
-test('presents Mora as a single research repository box', () => {
+test('presents the three research projects as compact cards with GitHub links', () => {
   const page = render(<Projects />);
   const research = page.querySelector('[aria-labelledby="projects-research"]');
-  expect(research.querySelectorAll('.project-card')).toHaveLength(1);
-  expect(research.querySelector('h4')?.textContent).toBe('Mount Rainier Fluvial Seismology');
-  expect(research.querySelectorAll('a')).toHaveLength(1);
-  expect(research.querySelector('a')?.href).toBe('https://github.com/sardorsob/Mora-Fluvial-Analysis');
+  expect(research.querySelectorAll('.projects-grid .project-card--repository')).toHaveLength(3);
+  expect([...research.querySelectorAll('a')].map(link => link.href)).toEqual([
+    'https://github.com/sardorsob/Mora-Fluvial-Analysis',
+    'https://github.com/sardorsob/PyEnvSeis',
+    'https://github.com/sardorsob/SeisSlate'
+  ]);
   expect(research.querySelector('details')).toBeNull();
   expect(research.querySelector('.project-summary')?.textContent).toContain('Mount Rainier');
 });
@@ -145,10 +152,38 @@ test('lists the Mount Rainier geohazard data science role', () => {
   expect(entry?.querySelector('.location')?.textContent).toBe(
     'Mount Rainier National Park, Longmire, WA'
   );
-  expect(entry?.querySelector('.period')?.textContent).toBe('Sep 2026 - Jun 2027');
+  expect(entry?.querySelector('.period')?.textContent).toBe('Sep 2026 - Present');
   expect(entry?.querySelectorAll('.experience-bullets li')).toHaveLength(3);
+  expect(entry?.textContent).toContain('1D CNN');
+  expect(entry?.textContent).toContain('provisional arrival marks');
 });
 
+test('shows and hides the remaining bullets independently for each role', () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const buttons = () => container.querySelectorAll('.expand-button');
+  const details = index => document.getElementById(buttons()[index].getAttribute('aria-controls'));
+  try {
+    act(() => root.render(<Experience />));
+    expect(details(0).hidden).toBe(true);
+    expect(buttons()[0].getAttribute('aria-expanded')).toBe('false');
+    act(() => buttons()[0].click());
+    expect(details(0).hidden).toBe(false);
+    expect(buttons()[0].getAttribute('aria-expanded')).toBe('true');
+    expect(buttons()[0].textContent).toBe('Show Less');
+    expect(details(1).hidden).toBe(true);
+    act(() => buttons()[1].click());
+    act(() => buttons()[0].click());
+    expect(details(0).hidden).toBe(true);
+    expect(buttons()[0].textContent).toBe('Show More');
+    expect(details(1).hidden).toBe(false);
+  } finally {
+    act(() => root.unmount());
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
 
 test('groups visible project cards under their portfolio sections', () => {
   const page = render(<Projects />);
@@ -160,15 +195,47 @@ test('groups visible project cards under their portfolio sections', () => {
   expect(groups.map(group => [...group.querySelectorAll('.project-card h4')]
     .map(heading => heading.textContent))).toEqual([
     ['Reading the Corn Belt', 'Wildfire Property Intelligence',
-      'Probabilistic Hurricane Track Forecasting', 'Neural Regime Shift'],
+      'Probabilistic Hurricane Track Forecasting', 'PacificVis 2027: Tsunami Timing'],
     ['Pacific Dataviz Challenge: Water & Energy', 'PacificVis 2027: Tsunami Timing', 'Uncertain Transit Access'],
-    ['Mount Rainier Fluvial Seismology']
+    ['Fluvial Seismology', 'PyEnvSeis', 'SeisSlate']
   ]);
   expect(page.textContent).not.toContain('Chronic Kidney Disease Prediction');
-  const research = groups[2];
-  expect(research.querySelector('a')?.href).toBe(
-    'https://github.com/sardorsob/Mora-Fluvial-Analysis'
-  );
+  expect(page.textContent).not.toContain('Neural Regime Shift');
+});
+
+test('shares one tsunami manuscript record across both project groups', () => {
+  const title = 'PacificVis 2027: Tsunami Timing';
+  expect(projectsData.projects.filter(project => project.title === title)).toHaveLength(1);
+  const page = render(<Projects />);
+
+  for (const section of ['modeling', 'maps']) {
+    const group = page.querySelector(`[aria-labelledby="projects-${section}"]`);
+    const heading = [...group.querySelectorAll('h4')].find(element => element.textContent === title);
+    const card = heading?.closest('.project-card');
+    expect(card?.querySelector('.project-card-meta')?.textContent).toBe('Manuscript');
+    expect([...card.querySelectorAll('a')].map(link => link.getAttribute('href'))).toEqual([
+      '/papers/tsunami-timing',
+      'https://github.com/sardorsob/PacificVis-Tsunami-Warning'
+    ]);
+  }
+});
+
+test('keeps hidden projects out of the paper reader', () => {
+  useParams.mockReturnValueOnce({ slug: 'bayesian-eeg-change-point' });
+  const page = render(<PaperView />);
+  expect(page.querySelector('iframe')).toBeNull();
+  expect(page.querySelector('.paper-not-found')).not.toBeNull();
+});
+
+test('opens the tsunami manuscript in the paper reader with a direct PDF link', () => {
+  useParams.mockReturnValueOnce({ slug: 'tsunami-timing' });
+  const page = render(<PaperView />);
+  const paperPath = '/projects/Tsunami_Arrival_Time_Differences.pdf';
+
+  expect(page.querySelector('.paper-view h2')?.textContent).toBe('PacificVis 2027: Tsunami Timing');
+  expect(page.querySelector('.paper-meta p')?.textContent).toBe('Manuscript');
+  expect(page.querySelector('iframe')?.getAttribute('src')).toBe(paperPath);
+  expect(page.querySelector(`a[href="${paperPath}"]`)?.textContent).toBe('Open PDF');
 });
 
 test('filters cards across sections and hides sections without matches', () => {
@@ -187,12 +254,15 @@ test('filters cards across sections and hides sections without matches', () => {
     ]);
     expect(container.textContent).toContain('Uncertain Transit Access');
     expect(container.textContent).toContain('Reading the Corn Belt');
+    expect([...container.querySelectorAll('.project-card h4')].filter(
+      heading => heading.textContent === 'PacificVis 2027: Tsunami Timing'
+    )).toHaveLength(2);
     expect(container.textContent).not.toContain('Pacific Dataviz Challenge: Water & Energy');
-    expect(container.textContent).not.toContain('Mount Rainier Fluvial Seismology');
+    expect(container.textContent).not.toContain('Fluvial Seismology');
     const all = [...container.querySelectorAll('button')]
       .find(button => button.textContent === 'All');
     act(() => all.click());
-    expect(container.querySelectorAll('.project-card')).toHaveLength(8);
+    expect(container.querySelectorAll('.project-card')).toHaveLength(10);
   } finally {
     act(() => root.unmount());
     delete global.IS_REACT_ACT_ENVIRONMENT;

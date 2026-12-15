@@ -8,12 +8,12 @@ const Experience = () => {
     {
       title: "Geohazard Data Science Intern",
       company: "U.S. Department of the Interior — National Park Service",
-      period: "Sep 2026 - Jun 2027",
+      period: "Sep 2026 - Present",
       location: "Mount Rainier National Park, Longmire, WA",
       bullets: [
-        "Support modular seismic arrays along the Nisqually River through sensor deployment, calibration, maintenance, and data QA/QC; analyze fluvial seismic signals to characterize river processes and strengthen geohazard assessments affecting park infrastructure and visitor access.",
-        "Build river and glacier GIS inventories from LiDAR, NAIP, Sentinel, and Structure-from-Motion data using ArcGIS Pro and QGIS; field-validate mapped features and document reproducible spatial datasets for change analysis and natural-resource management.",
-        "Measure sediment transport and streamflow using RFID/BLE smart-rock tracers, pressure and conductivity loggers, dataloggers, telemetry, and field discharge methods; derive transport pathways, sediment-flux metrics, and rating curves to support river and drinking-water monitoring."
+        "Conducted salt-dilution surveys and seismic fieldwork at Mount Rainier. Built a Python pipeline to reconcile 148 conductivity recordings with field notes and sensor calibrations.",
+        "Developed a detector for controlled hammer strikes. On recordings from the same field campaign, it matched 95.1% of provisional arrival marks within 100 ms, up from 82.7%.",
+        "Trained a 1D CNN in PyTorch and evaluated it on held-out recordings. It matched more provisional marks within 100 ms but had a larger median timing error, so I kept the classical detector."
       ]
     },
     {
@@ -74,11 +74,24 @@ const Experience = () => {
     }
   ];
 
-  const toggleExpanded = (index) => {
+  const toggleExpanded = (index, headingId) => {
     setExpandedItems(prev => ({
       ...prev,
       [index]: !prev[index]
     }));
+
+    if (expandedItems[index]) {
+      requestAnimationFrame(() => {
+        const heading = document.getElementById(headingId);
+        if (!heading) return;
+
+        const { top, bottom } = heading.getBoundingClientRect();
+        const scrollMargin = parseFloat(window.getComputedStyle(heading).scrollMarginTop) || 0;
+        if (top < scrollMargin || bottom > window.innerHeight) {
+          heading.scrollIntoView({ block: 'start' });
+        }
+      });
+    }
   };
 
   const isDesktop = typeof window !== 'undefined' && window.innerWidth > 768;
@@ -102,47 +115,59 @@ const Experience = () => {
           transition={{ duration: 1.2, ease: 'easeInOut' }}
           style={{ transformOrigin: 'top' }}
         />
-        {experiences.map((exp, index) => (
-          <motion.div
-            key={index}
-            className={`experience-item ${index % 2 === 0 ? 'left' : 'right'}`}
-            initial={{ opacity: 0, x: isDesktop ? (index % 2 === 0 ? -50 : 50) : 0, y: isDesktop ? 0 : 30 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.55, delay: index * 0.1, ease: 'easeOut' }}
-          >
+        {experiences.map((exp, index) => {
+          const isExpanded = Boolean(expandedItems[index]);
+          const headingId = `experience-role-${index}`;
+          const extraBulletsId = `experience-extra-bullets-${index}`;
+          const [previewBullet, ...extraBullets] = exp.bullets;
+
+          return (
             <motion.div
-              className="timeline-dot"
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: index * 0.1 + 0.2, type: 'spring', stiffness: 200 }}
-            />
-            <div className="experience-content">
-              <div className="experience-header">
-                <h3>{exp.title}</h3>
-                <div className="experience-meta">
-                  <span className="company">{exp.company}</span>
-                  <span className="location">{exp.location}</span>
-                  <span className="period">{exp.period}</span>
+              key={index}
+              className={`experience-item ${index % 2 === 0 ? 'left' : 'right'}`}
+              initial={{ opacity: 0, x: isDesktop ? (index % 2 === 0 ? -50 : 50) : 0, y: isDesktop ? 0 : 30 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, delay: index * 0.1, ease: 'easeOut' }}
+            >
+              <motion.div
+                className="timeline-dot"
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: index * 0.1 + 0.2, type: 'spring', stiffness: 200 }}
+              />
+              <div className="experience-content">
+                <div className="experience-header">
+                  <h3 id={headingId}>{exp.title}</h3>
+                  <div className="experience-meta">
+                    <span className="company">{exp.company}</span>
+                    <span className="location">{exp.location}</span>
+                    <span className="period">{exp.period}</span>
+                  </div>
+                </div>
+                <div className="experience-description">
+                  <ul className="experience-bullets">
+                    <li>{previewBullet}</li>
+                  </ul>
+                  <ul className="experience-bullets" id={extraBulletsId} hidden={!isExpanded}>
+                    {extraBullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                  </ul>
+                  <button
+                    className="expand-button"
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={extraBulletsId}
+                    aria-describedby={headingId}
+                    onClick={() => toggleExpanded(index, headingId)}
+                  >
+                    {isExpanded ? 'Show Less' : 'Show More'}
+                  </button>
                 </div>
               </div>
-              <div className="experience-description">
-                <ul className={`experience-bullets ${expandedItems[index] ? 'expanded' : 'collapsed'}`}>
-                  {exp.bullets.map((bullet, bulletIndex) => (
-                    <li key={bulletIndex}>{bullet}</li>
-                  ))}
-                </ul>
-                <button
-                  className="expand-button"
-                  onClick={() => toggleExpanded(index)}
-                >
-                  {expandedItems[index] ? 'Show Less' : 'Show More'}
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );
