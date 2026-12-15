@@ -55,6 +55,18 @@
       "tags": ["Bayesian Inference", "Kalman Filter", "Time Series", "Probabilistic Modeling", "Geospatial Analysis", "Climate Data"]
     },
     {
+      "title": "Probabilistic Hierarchical Modeling of Tsunami Arrival-Time Differences",
+      "summary": "I used Bayesian models to study how tsunami travel times vary across events and how closely published estimates match reported arrivals.",
+      "sections": ["modeling"],
+      "year": "2026",
+      "description": "I tested the models on reports from earthquake sequences left out of fitting. In a separate comparison using the same 1,064 travel-time reports, I let the spread of travel times vary with distance. That change alone reduced the estimated standard deviation between events from 0.352 to 0.046 log units.",
+      "slug": "tsunami-timing",
+      "pdf": "/projects/Tsunami_Arrival_Time_Differences.pdf",
+      "status": "Manuscript",
+      "github": "https://github.com/sardorsob/PacificVis-Tsunami-Warning",
+      "tags": ["Bayesian Modeling", "Hierarchical Models", "Predictive Checks", "Tsunami Travel Times", "Python", "Uncertainty"]
+    },
+    {
       "title": "Pacific Dataviz Challenge: Water & Energy",
       "summary": "Explore water access, renewable energy, and gaps in official records across 22 Pacific places through an interactive evidence atlas.",
       "sections": ["maps"],
@@ -75,15 +87,13 @@
     },
     {
       "title": "PacificVis 2027: Tsunami Timing",
-      "summary": "I compared Bayesian models of historical tsunami travel times and differences between estimated and observed arrivals.",
-      "sections": ["modeling", "maps"],
+      "summary": "An interactive map follows the 2011 Tōhoku tsunami across the Pacific, from the earthquake off Japan to coastal gauges as far away as Chile.",
+      "sections": ["maps"],
       "year": "2026",
-      "description": "In the manuscript, I tested how well the models predicted reports from events left out of fitting. Allowing the spread of reported times to vary with distance reduced the estimated between-event standard deviation from 0.352 to 0.046 log units on the same 1,064 reports.",
-      "slug": "tsunami-timing",
-      "pdf": "/projects/Tsunami_Arrival_Time_Differences.pdf",
-      "paperStatus": "Manuscript",
+      "status": "Dashboard in development",
+      "description": "The guided story pairs published arrival estimates with the times reported at individual locations. The prototype also includes an explorer covering 49 historical events, with side-by-side station records available for 14 of them.",
       "github": "https://github.com/sardorsob/PacificVis-Tsunami-Warning",
-      "tags": ["Bayesian Methods", "Geospatial Analysis", "Data Visualization", "Tsunami Travel Times", "Python", "Time Series", "Uncertainty"]
+      "tags": ["Data Visualization", "Geospatial Analysis", "Time Series", "Interactive Maps", "Tide Gauges"]
     },
     {
       "title": "Uncertain Transit Access",
@@ -131,21 +141,23 @@
       "summary": "I study whether riverbank vibrations reveal changes in streamflow and sediment transport at Mount Rainier.",
       "sections": ["research"],
       "year": "2026",
-      "description": "Supports ongoing research into how turbulent river flow and moving sediment generate measurable ground vibrations at Mount Rainier. Salt-dilution gauging provides an independent path to estimating water discharge, while seismic waveforms and spectra support comparisons with hydraulic-turbulence and bedload-impact models. Work includes conductivity-data ingestion, calibration and field metadata, seismic-node fieldwork, controlled-source experiments, and reproducible Python/R analysis. The broader goal is to relate hydrologic measurements to seismic interpretations; paired model validation and accepted scientific results remain in progress.",
+      "description": "On the Nisqually River, we estimate streamflow by adding a known amount of salt and measuring the change in conductivity downstream. We also use controlled hammer strikes to measure how quickly vibrations reach pairs of seismic sensors. I’m investigating whether we can distinguish the vibrations caused by turbulent water from those produced by rocks moving along the riverbed.",
       "github": "https://github.com/sardorsob/Mora-Fluvial-Analysis",
       "tags": ["Fluvial Seismology", "Sediment Transport", "Salt-Dilution Gauging", "Signal Processing", "Python", "R", "Field Research"]
     },
     {
       "title": "PyEnvSeis",
       "sections": ["research"],
-      "description": "A Python library for comparing river vibration spectra with models of water turbulence and sediment transport.",
+      "summary": "A Python library for comparing river vibration spectra with models of water turbulence and sediment transport.",
+      "description": "PyEnvSeis measures how the energy in a seismic recording varies across frequencies. It then searches a set of modeled spectra for the combinations of water depth and sediment transport rate that best match the recording. Field measurements help test whether those estimates describe the river.",
       "github": "https://github.com/sardorsob/PyEnvSeis",
       "tags": ["Fluvial Seismology", "Sediment Transport", "Signal Processing", "Python"]
     },
     {
       "title": "SeisSlate",
       "sections": ["research"],
-      "description": "A desktop app for reviewing seismic waveforms, adjusting arrival picks and masking noisy intervals without changing the original recordings.",
+      "summary": "A desktop app for reviewing seismic waveforms, adjusting arrival picks and masking noisy intervals without changing the original recordings.",
+      "description": "I built SeisSlate to compare the same hammer strike across two receivers. A reviewer can adjust the arrival marks, choose which observations contribute to a travel-time fit and save those decisions so a colleague can reopen the review.",
       "github": "https://github.com/sardorsob/SeisSlate",
       "tags": ["Seismic Waveforms", "Signal Processing"]
     },

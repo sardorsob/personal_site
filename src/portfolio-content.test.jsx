@@ -37,6 +37,10 @@ const render = (element) => {
   return document.body;
 };
 
+const tsunamiManuscriptTitle = 'Probabilistic Hierarchical Modeling of Tsunami Arrival-Time Differences';
+const tsunamiDashboardTitle = 'PacificVis 2027: Tsunami Timing';
+const tsunamiRepository = 'https://github.com/sardorsob/PacificVis-Tsunami-Warning';
+
 afterEach(() => {
   document.body.innerHTML = '';
 });
@@ -62,8 +66,9 @@ test('orders active projects and gives each one its GitHub repository', () => {
     'Reading the Corn Belt',
     'Wildfire Property Intelligence',
     'Probabilistic Hurricane Track Forecasting',
+    tsunamiManuscriptTitle,
     'Pacific Dataviz Challenge: Water & Energy',
-    'PacificVis 2027: Tsunami Timing',
+    tsunamiDashboardTitle,
     'Uncertain Transit Access',
     'Fluvial Seismology',
     'PyEnvSeis',
@@ -75,8 +80,9 @@ test('orders active projects and gives each one its GitHub repository', () => {
     'Reading the Corn Belt': 'https://github.com/sardorsob/Nafsi-Corn-Belt-Modeling',
     'Wildfire Property Intelligence': 'https://github.com/sardorsob/Wildfire-Property-Intelligence',
     'Probabilistic Hurricane Track Forecasting': 'https://github.com/sardorsob/Probabilistic-Storm-Tracks',
+    [tsunamiManuscriptTitle]: tsunamiRepository,
     'Pacific Dataviz Challenge: Water & Energy': 'https://github.com/sardorsob/Pacific-Resource-Map',
-    'PacificVis 2027: Tsunami Timing': 'https://github.com/sardorsob/PacificVis-Tsunami-Warning',
+    [tsunamiDashboardTitle]: tsunamiRepository,
     'Uncertain Transit Access': 'https://github.com/sardorsob/Uncertain-Transit-Access',
     'Fluvial Seismology': 'https://github.com/sardorsob/Mora-Fluvial-Analysis',
     'PyEnvSeis': 'https://github.com/sardorsob/PyEnvSeis',
@@ -126,17 +132,33 @@ test('keeps project summaries compact with full details and real paper links ava
   expect(page.querySelector('a[href="/papers/modeling-project"]')).not.toBeNull();
 });
 
-test('presents the three research projects as compact cards with GitHub links', () => {
+test('presents the three research projects with GitHub links and expandable details', () => {
   const page = render(<Projects />);
   const research = page.querySelector('[aria-labelledby="projects-research"]');
-  expect(research.querySelectorAll('.projects-grid .project-card--repository')).toHaveLength(3);
+  const cards = [...research.querySelectorAll('.projects-grid .project-card--repository')];
+  expect(cards).toHaveLength(3);
   expect([...research.querySelectorAll('a')].map(link => link.href)).toEqual([
     'https://github.com/sardorsob/Mora-Fluvial-Analysis',
     'https://github.com/sardorsob/PyEnvSeis',
     'https://github.com/sardorsob/SeisSlate'
   ]);
-  expect(research.querySelector('details')).toBeNull();
-  expect(research.querySelector('.project-summary')?.textContent).toContain('Mount Rainier');
+  expect(research.querySelector('.project-preview-tags')).toBeNull();
+
+  for (const card of cards) {
+    const title = card.querySelector('h4').textContent;
+    const project = projectsData.projects.find(project => project.title === title);
+    const details = card.querySelector('details');
+    const toggle = details?.querySelector('summary');
+
+    expect(card.querySelector('.project-summary')?.textContent).toBe(project.summary);
+    expect(details?.querySelector('p')?.textContent).toBe(project.description);
+    expect(toggle?.textContent).toBe('More details');
+    expect(details.open).toBe(false);
+    toggle.click();
+    expect(details.open).toBe(true);
+    toggle.click();
+    expect(details.open).toBe(false);
+  }
 });
 
 test('lists the Mount Rainier geohazard data science role', () => {
@@ -195,28 +217,34 @@ test('groups visible project cards under their portfolio sections', () => {
   expect(groups.map(group => [...group.querySelectorAll('.project-card h4')]
     .map(heading => heading.textContent))).toEqual([
     ['Reading the Corn Belt', 'Wildfire Property Intelligence',
-      'Probabilistic Hurricane Track Forecasting', 'PacificVis 2027: Tsunami Timing'],
-    ['Pacific Dataviz Challenge: Water & Energy', 'PacificVis 2027: Tsunami Timing', 'Uncertain Transit Access'],
+      'Probabilistic Hurricane Track Forecasting', tsunamiManuscriptTitle],
+    ['Pacific Dataviz Challenge: Water & Energy', tsunamiDashboardTitle, 'Uncertain Transit Access'],
     ['Fluvial Seismology', 'PyEnvSeis', 'SeisSlate']
   ]);
   expect(page.textContent).not.toContain('Chronic Kidney Disease Prediction');
   expect(page.textContent).not.toContain('Neural Regime Shift');
 });
 
-test('shares one tsunami manuscript record across both project groups', () => {
-  const title = 'PacificVis 2027: Tsunami Timing';
-  expect(projectsData.projects.filter(project => project.title === title)).toHaveLength(1);
+test('gives the tsunami manuscript and dashboard separate statuses, copy, and links', () => {
   const page = render(<Projects />);
+  const headings = [...page.querySelectorAll('.project-card h4')];
+  const manuscript = headings.find(heading => heading.textContent === tsunamiManuscriptTitle)
+    ?.closest('.project-card');
+  const dashboard = headings.find(heading => heading.textContent === tsunamiDashboardTitle)
+    ?.closest('.project-card');
+  const links = card => [...card.querySelectorAll('a')].map(link => link.getAttribute('href'));
 
-  for (const section of ['modeling', 'maps']) {
-    const group = page.querySelector(`[aria-labelledby="projects-${section}"]`);
-    const heading = [...group.querySelectorAll('h4')].find(element => element.textContent === title);
-    const card = heading?.closest('.project-card');
-    expect(card?.querySelector('.project-card-meta')?.textContent).toBe('Manuscript');
-    expect([...card.querySelectorAll('a')].map(link => link.getAttribute('href'))).toEqual([
-      '/papers/tsunami-timing',
-      'https://github.com/sardorsob/PacificVis-Tsunami-Warning'
-    ]);
+  expect(manuscript?.querySelector('.project-card-meta')?.textContent).toBe('Manuscript');
+  expect(dashboard?.querySelector('.project-card-meta')?.textContent).toBe('Dashboard in development');
+  expect(links(manuscript)).toEqual(['/papers/tsunami-timing', tsunamiRepository]);
+  expect(links(dashboard)).toEqual([tsunamiRepository]);
+
+  for (const selector of ['.project-summary', 'details p']) {
+    const manuscriptCopy = manuscript.querySelector(selector)?.textContent;
+    const dashboardCopy = dashboard.querySelector(selector)?.textContent;
+    expect(manuscriptCopy).toBeTruthy();
+    expect(dashboardCopy).toBeTruthy();
+    expect(manuscriptCopy).not.toBe(dashboardCopy);
   }
 });
 
@@ -232,7 +260,7 @@ test('opens the tsunami manuscript in the paper reader with a direct PDF link', 
   const page = render(<PaperView />);
   const paperPath = '/projects/Tsunami_Arrival_Time_Differences.pdf';
 
-  expect(page.querySelector('.paper-view h2')?.textContent).toBe('PacificVis 2027: Tsunami Timing');
+  expect(page.querySelector('.paper-view h2')?.textContent).toBe(tsunamiManuscriptTitle);
   expect(page.querySelector('.paper-meta p')?.textContent).toBe('Manuscript');
   expect(page.querySelector('iframe')?.getAttribute('src')).toBe(paperPath);
   expect(page.querySelector(`a[href="${paperPath}"]`)?.textContent).toBe('Open PDF');
@@ -245,24 +273,32 @@ test('filters cards across sections and hides sections without matches', () => {
   const root = createRoot(container);
   try {
     act(() => root.render(<Projects />));
-    const filter = [...container.querySelectorAll('button')]
-      .find(button => button.textContent === 'Bayesian');
-    act(() => filter.click());
+    const selectFilter = label => {
+      const button = [...container.querySelectorAll('button')]
+        .find(button => button.textContent === label);
+      act(() => button.click());
+    };
+    const cardTitles = () => [...container.querySelectorAll('.project-card h4')]
+      .map(heading => heading.textContent);
+
+    selectFilter('Bayesian');
     expect([...container.querySelectorAll('.project-group > h3')]
       .map(heading => heading.textContent)).toEqual([
       'Probabilistic Modeling', 'Maps & Visual Stories'
     ]);
-    expect(container.textContent).toContain('Uncertain Transit Access');
-    expect(container.textContent).toContain('Reading the Corn Belt');
-    expect([...container.querySelectorAll('.project-card h4')].filter(
-      heading => heading.textContent === 'PacificVis 2027: Tsunami Timing'
-    )).toHaveLength(2);
-    expect(container.textContent).not.toContain('Pacific Dataviz Challenge: Water & Energy');
-    expect(container.textContent).not.toContain('Fluvial Seismology');
-    const all = [...container.querySelectorAll('button')]
-      .find(button => button.textContent === 'All');
-    act(() => all.click());
-    expect(container.querySelectorAll('.project-card')).toHaveLength(10);
+    expect(cardTitles()).toContain('Uncertain Transit Access');
+    expect(cardTitles()).toContain('Reading the Corn Belt');
+    expect(cardTitles()).toContain(tsunamiManuscriptTitle);
+    expect(cardTitles()).not.toContain(tsunamiDashboardTitle);
+    expect(cardTitles()).not.toContain('Pacific Dataviz Challenge: Water & Energy');
+    expect(cardTitles()).not.toContain('Fluvial Seismology');
+
+    selectFilter('Visualization');
+    expect(cardTitles()).toContain(tsunamiDashboardTitle);
+    expect(cardTitles()).not.toContain(tsunamiManuscriptTitle);
+
+    selectFilter('All');
+    expect(cardTitles()).toHaveLength(10);
   } finally {
     act(() => root.unmount());
     delete global.IS_REACT_ACT_ENVIRONMENT;

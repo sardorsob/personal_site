@@ -752,7 +752,7 @@ section h2::after {
   }
 }
 
-.project-card--repository .project-summary {
+.project-card--repository .project-details[open] {
   margin-bottom: 0.75rem;
 }
 

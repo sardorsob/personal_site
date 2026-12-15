@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 const ProjectCard = ({ project, section }) => {
   const navigate = useNavigate();
   const isResearch = section === 'research';
-  const meta = project.paperStatus || project.year;
+  const meta = project.status || project.year;
 
   return (
     <motion.div
@@ -28,26 +28,24 @@ const ProjectCard = ({ project, section }) => {
         <h4>{project.title}</h4>
         <p className="project-summary">{project.summary || project.description}</p>
         {!isResearch && (
-          <>
-            <div className="project-tech project-preview-tags">
-              {project.tags.slice(0, 3).map((tag) => (
-                <span key={tag} className="tech-tag">{tag}</span>
-              ))}
-            </div>
-            {project.summary && (
-              <details className="project-details">
-                <summary>More details</summary>
-                <p>{project.description}</p>
-                {project.tags.length > 3 && (
-                  <div className="project-tech">
-                    {project.tags.slice(3).map((tag) => (
-                      <span key={tag} className="tech-tag">{tag}</span>
-                    ))}
-                  </div>
-                )}
-              </details>
+          <div className="project-tech project-preview-tags">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span key={tag} className="tech-tag">{tag}</span>
+            ))}
+          </div>
+        )}
+        {project.summary && (
+          <details className="project-details">
+            <summary>More details</summary>
+            <p>{project.description}</p>
+            {!isResearch && project.tags.length > 3 && (
+              <div className="project-tech">
+                {project.tags.slice(3).map((tag) => (
+                  <span key={tag} className="tech-tag">{tag}</span>
+                ))}
+              </div>
             )}
-          </>
+          </details>
         )}
         <div className="project-links">
           {project.pdf && project.slug && (

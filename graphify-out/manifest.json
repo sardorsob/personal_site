@@ -60,15 +60,15 @@
     "semantic_hash": ""
   },
   "src/components/PaperView.jsx": {
-    "mtime": 1797362300.0753114,
-    "seen": 1797362399.0457652,
-    "ast_hash": "d4b8dafe66e6941b175f61dd373d0c5c",
+    "mtime": 1797363689.7561157,
+    "seen": 1797363699.369837,
+    "ast_hash": "e696e72a4dcd1bd4f4705a081084bcb4",
     "semantic_hash": ""
   },
   "src/components/ProjectCard.jsx": {
-    "mtime": 1797362130.7369912,
-    "seen": 1797362399.0457652,
-    "ast_hash": "8cb217679d8396b0579cc6cc74fd4aee",
+    "mtime": 1797363689.7352042,
+    "seen": 1797363699.369838,
+    "ast_hash": "014351defe9a9caab013054cb93ebc94",
     "semantic_hash": ""
   },
   "src/components/Projects.jsx": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "src/data/projects.json": {
-    "mtime": 1797362130.700925,
-    "seen": 1797362399.0457659,
-    "ast_hash": "83cff0e87d69c992a2b08669cf39020d",
+    "mtime": 1797363689.772919,
+    "seen": 1797363699.3698392,
+    "ast_hash": "9016bf143e3706b7db79cef60454719f",
     "semantic_hash": ""
   },
   "src/index.js": {
@@ -102,9 +102,9 @@
     "semantic_hash": "6411d2fbb5f0e00aaff0ca0ded84e0b6"
   },
   "src/portfolio-content.test.jsx": {
-    "mtime": 1797362314.5625815,
-    "seen": 1797362399.0457668,
-    "ast_hash": "074a704aef73b67f7e584c4c0feb176c",
+    "mtime": 1797363629.7442648,
+    "seen": 1797363699.3698401,
+    "ast_hash": "dd25ee7d38a77c9fd876a9f59b66dfbf",
     "semantic_hash": ""
   },
   "AGENTS.md": {

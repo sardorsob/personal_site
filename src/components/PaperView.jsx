@@ -33,7 +33,7 @@ const PaperView = () => {
         </div>
         <h2>{project.title}</h2>
         <div className="paper-meta">
-          {project.paperStatus && <p>{project.paperStatus}</p>}
+          {project.status && <p>{project.status}</p>}
           <div className="project-tech">
             {project.tags.map((tag, i) => (
               <span key={i} className="tech-tag">{tag}</span>
