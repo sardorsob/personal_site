@@ -39,7 +39,7 @@ const render = (element) => {
 
 const tsunamiManuscriptTitle = 'Probabilistic Hierarchical Modeling of Tsunami Arrival-Time Differences';
 const tsunamiDashboardTitle = 'PacificVis 2027: Tsunami Timing';
-const tsunamiRepository = 'https://github.com/sardorsob/PacificVis-Tsunami-Warning';
+const tsunamiRepository = 'https://github.com/sardorsob/Tsunami-Propagation';
 
 afterEach(() => {
   document.body.innerHTML = '';
