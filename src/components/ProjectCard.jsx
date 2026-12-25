@@ -60,7 +60,7 @@ const ProjectCard = ({ project, section }) => {
           )}
           {project.link && (
             <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link">
-              <FaExternalLinkAlt aria-hidden="true" /> Visit Site
+              <FaExternalLinkAlt aria-hidden="true" /> {project.linkLabel || 'Visit Site'}
             </a>
           )}
           {project.github && (

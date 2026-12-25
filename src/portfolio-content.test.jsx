@@ -132,16 +132,20 @@ test('keeps project summaries compact with full details and real paper links ava
   expect(page.querySelector('a[href="/papers/modeling-project"]')).not.toBeNull();
 });
 
-test('presents the three research projects with GitHub links and expandable details', () => {
+test('pairs research tools with their examples or guide, GitHub links and expandable details', () => {
   const page = render(<Projects />);
   const research = page.querySelector('[aria-labelledby="projects-research"]');
   const cards = [...research.querySelectorAll('.projects-grid .project-card--repository')];
   expect(cards).toHaveLength(3);
   expect([...research.querySelectorAll('a')].map(link => link.href)).toEqual([
     'https://github.com/sardorsob/Mora-Fluvial-Analysis',
+    'https://sardorsob.github.io/PyEnvSeis/',
     'https://github.com/sardorsob/PyEnvSeis',
+    'https://sardorsob.github.io/SeisSlate/',
     'https://github.com/sardorsob/SeisSlate'
   ]);
+  expect(cards[1].querySelector('a').textContent.trim()).toBe('Interactive examples');
+  expect(cards[2].querySelector('a').textContent.trim()).toBe('User guide');
   expect(research.querySelector('.project-preview-tags')).toBeNull();
 
   for (const card of cards) {
@@ -235,9 +239,10 @@ test('gives the tsunami manuscript and dashboard separate statuses, copy, and li
   const links = card => [...card.querySelectorAll('a')].map(link => link.getAttribute('href'));
 
   expect(manuscript?.querySelector('.project-card-meta')?.textContent).toBe('Manuscript');
-  expect(dashboard?.querySelector('.project-card-meta')?.textContent).toBe('Dashboard in development');
+  expect(dashboard?.querySelector('.project-card-meta')?.textContent).toBe('Interactive atlas');
   expect(links(manuscript)).toEqual(['/papers/tsunami-timing', tsunamiRepository]);
-  expect(links(dashboard)).toEqual([tsunamiRepository]);
+  expect(links(dashboard)).toEqual(['https://pacific-vis-tsunami-warning.vercel.app/', tsunamiRepository]);
+  expect(dashboard.querySelector('a').textContent.trim()).toBe('Explore atlas');
 
   for (const selector of ['.project-summary', 'details p']) {
     const manuscriptCopy = manuscript.querySelector(selector)?.textContent;
