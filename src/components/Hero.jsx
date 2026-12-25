@@ -32,8 +32,8 @@ const Hero = () => {
           changes in streamflow and sediment transport.
         </p>
         <p>
-          I also build interactive maps with QGIS, MapLibre GL, and D3 to explore transit
-          accessibility by census tract and spot inconsistencies in California wildfire risk data.
+          I also build interactive maps with QGIS, MapLibre GL, and D3 to compare water access
+          and renewable energy across the Pacific and spot inconsistencies in California wildfire risk data.
         </p>
 
         <div className="intro-buttons">

@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/components/Hero.jsx": {
-    "mtime": 1797362300.057601,
-    "seen": 1797362399.0457642,
-    "ast_hash": "561fdb73962c6779e35c9e12d93f8c6f",
+    "mtime": 1798168014.2496817,
+    "seen": 1798168014.608999,
+    "ast_hash": "9148305d4a32db7086fd02ded824ac71",
     "semantic_hash": ""
   },
   "src/components/Navigation.jsx": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "src/data/projects.json": {
-    "mtime": 1798167573.074947,
-    "seen": 1798167573.381344,
-    "ast_hash": "a9d5f39daed1e20e60e2267d7ea1c859",
+    "mtime": 1798168014.2336318,
+    "seen": 1798168014.6090019,
+    "ast_hash": "f1d0ebac710cd1d92a404150e1a572ae",
     "semantic_hash": ""
   },
   "src/index.js": {
@@ -102,9 +102,9 @@
     "semantic_hash": "6411d2fbb5f0e00aaff0ca0ded84e0b6"
   },
   "src/portfolio-content.test.jsx": {
-    "mtime": 1798167573.092966,
-    "seen": 1798167573.381345,
-    "ast_hash": "3399308b2bc42083295ded15122af3c6",
+    "mtime": 1798168014.265583,
+    "seen": 1798168014.609003,
+    "ast_hash": "7817f131d4da6054396bc7350e603582",
     "semantic_hash": ""
   },
   "AGENTS.md": {

@@ -98,6 +98,7 @@
       "tags": ["Interactive Maps", "Bathymetry", "Geospatial Analysis", "Data Visualization", "Tsunami Travel Times"]
     },
     {
+      "hidden": true,
       "title": "Uncertain Transit Access",
       "summary": "Bayesian maps of San Diego transit accessibility, with posterior uncertainty and a scenario tool for comparing intervention priorities.",
       "sections": ["maps"],

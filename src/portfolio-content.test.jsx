@@ -69,7 +69,6 @@ test('orders active projects and gives each one its GitHub repository', () => {
     tsunamiManuscriptTitle,
     'Pacific Dataviz Challenge: Water & Energy',
     tsunamiDashboardTitle,
-    'Uncertain Transit Access',
     'Fluvial Seismology',
     'PyEnvSeis',
     'SeisSlate'
@@ -83,7 +82,6 @@ test('orders active projects and gives each one its GitHub repository', () => {
     [tsunamiManuscriptTitle]: tsunamiRepository,
     'Pacific Dataviz Challenge: Water & Energy': 'https://github.com/sardorsob/Pacific-Resource-Map',
     [tsunamiDashboardTitle]: tsunamiRepository,
-    'Uncertain Transit Access': 'https://github.com/sardorsob/Uncertain-Transit-Access',
     'Fluvial Seismology': 'https://github.com/sardorsob/Mora-Fluvial-Analysis',
     'PyEnvSeis': 'https://github.com/sardorsob/PyEnvSeis',
     'SeisSlate': 'https://github.com/sardorsob/SeisSlate'
@@ -222,7 +220,7 @@ test('groups visible project cards under their portfolio sections', () => {
     .map(heading => heading.textContent))).toEqual([
     ['Reading the Corn Belt', 'Wildfire Property Intelligence',
       'Probabilistic Hurricane Track Forecasting', tsunamiManuscriptTitle],
-    ['Pacific Dataviz Challenge: Water & Energy', tsunamiDashboardTitle, 'Uncertain Transit Access'],
+    ['Pacific Dataviz Challenge: Water & Energy', tsunamiDashboardTitle],
     ['Fluvial Seismology', 'PyEnvSeis', 'SeisSlate']
   ]);
   expect(page.textContent).not.toContain('Chronic Kidney Disease Prediction');
@@ -289,9 +287,9 @@ test('filters cards across sections and hides sections without matches', () => {
     selectFilter('Bayesian');
     expect([...container.querySelectorAll('.project-group > h3')]
       .map(heading => heading.textContent)).toEqual([
-      'Probabilistic Modeling', 'Maps & Visual Stories'
+      'Probabilistic Modeling'
     ]);
-    expect(cardTitles()).toContain('Uncertain Transit Access');
+    expect(cardTitles()).not.toContain('Uncertain Transit Access');
     expect(cardTitles()).toContain('Reading the Corn Belt');
     expect(cardTitles()).toContain(tsunamiManuscriptTitle);
     expect(cardTitles()).not.toContain(tsunamiDashboardTitle);
@@ -303,7 +301,8 @@ test('filters cards across sections and hides sections without matches', () => {
     expect(cardTitles()).not.toContain(tsunamiManuscriptTitle);
 
     selectFilter('All');
-    expect(cardTitles()).toHaveLength(10);
+    expect(cardTitles()).toHaveLength(9);
+    expect(cardTitles()).not.toContain('Uncertain Transit Access');
   } finally {
     act(() => root.unmount());
     delete global.IS_REACT_ACT_ENVIRONMENT;
