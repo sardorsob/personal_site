@@ -92,7 +92,7 @@
       "year": "2026",
       "status": "Interactive atlas",
       "description": "Choose a historical earthquake, advance the clock, then switch between seafloor maps to see where travel time estimates diverge. The atlas includes 208 comparisons across 46 locations and depth maps for three more. These estimates describe travel time across the ocean, not how much warning people received.",
-      "link": "https://pacific-vis-tsunami-warning.vercel.app/",
+      "link": "https://tsunami-propagation-explorer.vercel.app/?view=events",
       "linkLabel": "Explore atlas",
       "github": "https://github.com/sardorsob/PacificVis-Tsunami-Warning",
       "tags": ["Interactive Maps", "Bathymetry", "Geospatial Analysis", "Data Visualization", "Tsunami Travel Times"]

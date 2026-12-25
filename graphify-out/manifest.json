@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "src/data/projects.json": {
-    "mtime": 1798166731.8838074,
-    "seen": 1798166737.511643,
-    "ast_hash": "209bf795592219080adcc4c2a01d63ec",
+    "mtime": 1798167198.5663927,
+    "seen": 1798167198.951648,
+    "ast_hash": "61145c0821cd030fc75fa1fd1e3b2a45",
     "semantic_hash": ""
   },
   "src/index.js": {
@@ -102,9 +102,9 @@
     "semantic_hash": "6411d2fbb5f0e00aaff0ca0ded84e0b6"
   },
   "src/portfolio-content.test.jsx": {
-    "mtime": 1798166731.9331362,
-    "seen": 1798166737.511644,
-    "ast_hash": "8a3aa7062cc8bb21ec41934e402bac21",
+    "mtime": 1798167198.5828972,
+    "seen": 1798167198.9516501,
+    "ast_hash": "a2aadb623984693869f7e207d6a327c3",
     "semantic_hash": ""
   },
   "AGENTS.md": {

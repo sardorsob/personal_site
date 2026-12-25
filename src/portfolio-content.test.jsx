@@ -241,7 +241,7 @@ test('gives the tsunami manuscript and dashboard separate statuses, copy, and li
   expect(manuscript?.querySelector('.project-card-meta')?.textContent).toBe('Manuscript');
   expect(dashboard?.querySelector('.project-card-meta')?.textContent).toBe('Interactive atlas');
   expect(links(manuscript)).toEqual(['/papers/tsunami-timing', tsunamiRepository]);
-  expect(links(dashboard)).toEqual(['https://pacific-vis-tsunami-warning.vercel.app/', tsunamiRepository]);
+  expect(links(dashboard)).toEqual(['https://tsunami-propagation-explorer.vercel.app/?view=events', tsunamiRepository]);
   expect(dashboard.querySelector('a').textContent.trim()).toBe('Explore atlas');
 
   for (const selector of ['.project-summary', 'details p']) {
